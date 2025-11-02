@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CalmlyAI — Ваш личный AI‑психолог</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header / Nav -->
+  <header class="site-header">
+    <div class="container nav">
+     <script src="https://unpkg.com/lucide@latest"></script>
+      <a class="brand" href="#">
+        <div class="logo-badge">
+          <i data-lucide="brain"></i>
+        </div>
+        CalmlyAI
+      </a>
+      <script>
+        lucide.createIcons();
+      </script>
+      <nav class="links">
+        <a href="#features">Возможности</a>
+        <a href="#how">Как работает</a>
+      </nav>
+      <a class="btn cta" href="#chat">Начать диалог</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <h1>Ваш личный <span class="grad">AI помощник</span> для спокойствия и баланса</h1>
+        <p class="lead">Поддержка в любое время: бережный разговор, упражнения осознанности и напоминания о заботе о себе.</p>
+        <div class="hero-actions">
+          <a class="btn cta" href="#chat">Начать диалог</a>
+        </div>
+      </div>
+    </div>  
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="section">
+    <div class="container">
+      <h2 class="section-title">Возможности</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Бережное общение</h3>
+          <p>Ненавязчивые вопросы, отражение чувств и аккуратные рекомендации.</p>
+        </div>
+        <div class="card">
+          <h3>Память диалогов</h3>
+          <p>Краткие резюме сессий и заметки — чтобы не повторять важное.</p>
+        </div>
+        <div class="card">
+          <h3>Упражнения</h3>
+          <p>Дыхание 4–4–4, «стоп‑мысль», телесные практики и микрошаги.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section id="how" class="section muted">
+    <div class="container">
+      <h2 class="section-title">Как это работает</h2>
+      <ol class="steps">
+        <li><span>1</span> Описываете ситуацию — хоть в двух словах.</li>
+        <li><span>2</span> CalmlyAI уточняет, поддерживает и предлагает фокус.</li>
+        <li><span>3</span> Получаете практики и мягкий план на сегодня.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Chat -->
+  <section id="chat" class="section chat-wrap">
+    <div class="container">
+      <div class="chat">
+        <header class="chat-header">CalmlyAI</header>
+
+        <div class="messages">
+          <div class="bubble ai">Привет! Я рядом. Что тебя сейчас беспокоит?</div>
+          <div class="bubble user">Немного тревожно из-за работы.</div>
+          <div class="bubble ai">Понимаю. Давай разберём, что именно вызывает тревогу — задачи, сроки или что‑то ещё?</div>
+        </div>
+
+        <div class="inputbar">
+          <input type="text" placeholder="Напишите сообщение..." disabled />
+          <button class="btn cta" disabled>Отправить</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    CalmlyAI создан для поддержки и саморазмышления и не заменяет профессиональную помощь. 
+    В кризисных ситуациях обратитесь к специалисту.
+  </footer>
+</body>
+</html>
