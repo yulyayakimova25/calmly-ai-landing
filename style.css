@@ -14,6 +14,7 @@
           radial-gradient(900px 600px at 120% -20%, #e5e7ff 0%, transparent 65%);
 }
 
+
 *{box-sizing:border-box}
 html,body{height:100%}
 body{
@@ -27,13 +28,22 @@ body{
 
 .container{max-width:1140px;margin:0 auto;padding:0 20px}
 
+.container .section-title{
+  text-align: center;
+}
+
 /* ========== Header ========= */
 .site-header{
-  position:sticky; top:0; z-index:50;
-  background:rgba(255,255,255,.75);
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 9999;
+  background: rgba(255,255,255,.92);
   backdrop-filter: blur(8px);
-  border-bottom:1px solid var(--border);
+  border-bottom: 1px solid var(--border);
 }
+
 .nav{display:flex;align-items:center;gap:24px;padding:14px 0}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--text);text-decoration:none}
 .brand-badge{
@@ -54,7 +64,9 @@ body{
 .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
 
 /* ========== Hero ========= */
-.hero{background:var(--grad);padding:64px 0 40px}
+.hero{background:var(--grad);  min-height: 90vh; /* почти весь экран */
+  display: flex;
+  align-items: center}
 .hero-grid {
   max-width: 1200px; /* было меньше */
   margin: 0 auto;
@@ -72,8 +84,9 @@ body{
   font-size: 18px;
   max-width: 52ch;
   text-align: center;
-  margin: 15px auto 0 auto;
+  margin: 0px auto 0 auto;
   line-height: 1.6;
+  margin-bottom: 52px;
 }
 .chip{display:inline-block;background:#ffe4ef;border-radius:999px;padding:8px 12px;font-size:12px;color:#d9468d;font-weight:600;border:1px solid #ffd3e7}
 .hero-actions {
@@ -88,7 +101,7 @@ body{
 /* ========== Sections ========= */
 .section{padding:64px 0}
 .section.muted{background:linear-gradient(#fff, #fbfbff)}
-.section-title{font-size:28px;margin:0 0 24px}
+.section-title{font-size:28px;margin:0 0 30px}
 
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .card{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
@@ -151,3 +164,319 @@ body{
   stroke: white;
   stroke-width: 2.2;
 }
+
+/* ===== HOW STEPS (круги + линия) ===== */
+.how { position: relative; }
+.how-steps{
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 12px 0 0;
+  margin-bottom: 20px;
+}
+
+/* соединяющая линия */
+.how-steps::before{
+  content:"";
+  position:absolute;
+  /* единая линия: тянется от середины первого круга до середины последнего */
+  display: block;
+  left: calc(var(--circle) / 2 + 6px);
+  right: calc(var(--circle) / 2 + 6px);
+  top:  calc(var(--circle) / 2 + 8px); /* выравнивание по центру кругов */
+  height:4px;
+  border-radius:999px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  opacity:.55;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* один шаг */
+.how-step{
+  flex:1;
+  text-align:center;
+  position: relative; /* нужно для локальных сегментов линии */
+  color: var(--text2);
+}
+
+/* Сегменты линии у каждого шага — правая и левая половина, чтобы линия
+   заканчивалась ровно в середине кругов. Первый шаг не рисует левую половину,
+   последний — правую. Сегменты рисуются под кругами (z-index ниже). */
+.how-step::before, .how-step::after{
+  /* по-шаговые сегменты отключены — используем единый ::before у .how-steps */
+  display: none;
+}
+
+/* круг с иконкой */
+.how-circle{
+  --size: 148px;
+  width: var(--size);
+  height: var(--size);
+  margin: 0 auto 14px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  color:#fff;
+  background:
+    radial-gradient(120% 120% at 20% 20%, #ffd6ea 0%, transparent 60%),
+    linear-gradient(135deg, var(--accent), var(--accent-2));
+  box-shadow:
+    0 18px 40px rgba(80, 72, 200, .25),
+    inset 0 6px 16px rgba(255,255,255,.45);
+  position: relative;
+  z-index: 2; /* круги над линией */
+}
+
+/* мягкое внешнее свечение */
+.how-circle::after{
+  content:"";
+  position:absolute; inset:-14%;
+  border-radius:999px;
+  background: radial-gradient(70% 70% at 50% 40%, rgba(167,139,250,.35), transparent 65%);
+  filter: blur(12px);
+  z-index:-1;
+}
+
+/* номерок */
+.how-badge{
+  position:absolute;
+  top:-8px; right:-8px;
+  width:38px; height:38px;
+  display:grid; place-items:center;
+  border-radius:999px;
+  background:#fff;
+  color:#7c3aed;
+  font-weight:800;
+  box-shadow: var(--shadow);
+}
+
+/* иконки внутри круга */
+.how-circle svg{
+  width: 62px; height: 62px;
+  stroke: #fff;
+}
+
+/* текст под кругом */
+.how-step p{
+  margin: 0;
+  line-height: 1.5;
+  color: var(--text2);
+}
+
+/* ===== responsive: на мобилке — вертикальная линия ===== */
+@media (max-width: 980px){
+  .how-steps{
+    flex-direction: column;
+    gap: 24px;
+    padding-left: 6px;
+  }
+  .how-steps::before{
+    display: block;
+    left: calc(74px - 2px);   /* половина круга + отступ */
+    right: auto;
+    top: 0;
+    bottom: 18px;
+    width: 4px; height: auto;
+    background: linear-gradient(180deg, var(--accent), var(--accent-2));
+  }
+  .how-step{ text-align: left; display:flex; gap:16px; align-items:center; }
+  .how-circle{ --size: 120px; margin: 0; }
+  .how-step p{ max-width: 38ch; }
+}
+/* Lucide внутри круга */
+.how-circle svg.lucide{
+  width: 62px;
+  height: 62px;
+  stroke: #fff;      /* белые линии как на макете */
+  stroke-width: 2;   /* можно 1.8–2.2 для плотности */
+}
+
+
+/* ===== HOW: фиксы переполнения и позиционирования ===== */
+.how { 
+  --circle: 148px;                 /* размер круга на десктопе */
+  overflow-x: clip;
+}
+@supports not (overflow: clip) { .how { overflow-x: hidden; } }
+
+/* линия по центрам крайних кругов */
+.how-steps::before{
+  /* на десктопе — единая линия между центрами крайних кругов */
+  display: block;
+  left: calc(var(--circle) / 2 + 6px);
+  right: calc(var(--circle) / 2 + 6px);
+  top:  calc(var(--circle) / 2 + 8px);
+  height:4px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  border-radius: 999px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* свечение помягче — не вылезает за контейнер */
+.how-circle{ width: var(--circle); height: var(--circle); }
+.how-circle::after{ inset: -8%; filter: blur(10px); }
+
+/* мобильная версия: вертикальная линия и меньший круг */
+@media (max-width: 980px){
+  .how { --circle: 120px; }
+  .how-steps{ flex-direction: column; gap: 24px; padding-left: 6px; }
+  .how-steps::before{
+    display: block;
+    left: calc(var(--circle) / 2 + 2px);
+    right: auto;
+    top: 0; bottom: 22px;
+    width: 4px; height: auto;
+    background: linear-gradient(180deg, var(--accent), var(--accent-2));
+  }
+  .how-step{ text-align:left; display:flex; gap:16px; align-items:center; }
+  .how-circle{ margin:0; }
+}
+
+/* на всякий: стили для Lucide-иконок внутри круга */
+.how-circle svg.lucide{
+  width: 62px;
+  height: 62px;
+  stroke: #fff;
+  stroke-width: 2;
+}
+
+/* Контейнер секции */
+.features-section {
+  width: 100%;
+  padding: 140px 20px 120px; /* отступ сверху + воздух снизу */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(#fff, #fbfbff); /* как у других секций */
+}
+.features {
+  margin-top: 40px;
+}
+section[id] {
+  scroll-margin-top: 64px;
+  background: linear-gradient(#fff, #fbfbff);
+}
+
+/* Сетка карточек */
+.features {
+  display: flex;
+  justify-self: center;
+  justify-content: center;
+  gap: 28px;
+  width: 100%;
+  max-width: 1200px;
+}
+
+/* Карточка */
+.feature-card {
+  flex: 1;
+  background: #ffffff;
+  border-radius: 22px;
+  padding: 36px 30px;
+  min-height: 300px;
+  position: relative;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  transition: all .3s ease;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+}
+.features-card {
+  padding: 48px;
+  min-height: 280px;
+}
+
+
+/* Иконка */
+.feature-icon {
+   width: 72px;
+  height: 72px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #ffc7da, #dcd9ff);
+  box-shadow: 0 8px 18px rgba(220, 200, 255, 0.35);
+  margin-bottom: 18px;
+  transition: .3s;
+}
+
+
+/* SVG внутри иконки */
+.feature-icon svg,
+.feature-icon i {
+  width: 36px;
+  height: 36px;
+  stroke: #fff;
+  stroke-width: 2;
+}
+
+/* Заголовок */
+.feature-card h3 {
+  font-size: 19px;
+  margin: 0 0 10px;
+  font-weight: 700;
+  color: #111;
+}
+
+/* Описание */
+.feature-card p {
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: #5e6472;
+  margin: 0;
+}
+
+/* Hover эффекты */
+.feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(226, 200, 255, 0.25);
+}
+
+.feature-card:hover .feature-icon {
+  transform: scale(1.05);
+  box-shadow: 0 10px 26px rgba(226, 200, 255, 0.42);
+}
+
+/* Адаптив: одна колонка на мобилке */
+@media (max-width: 900px) {
+  .features {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+    gap: 20px;
+    
+  }
+  .feature-card {
+    padding: 24px;
+  }
+}
+
+body {
+  padding-top: 70px; /* подгони, если хедер другой высоты */
+}
+html {
+  scroll-behavior: smooth;
+}
+/* Секция "Как это работает" на весь экран */
+section#how {
+  min-height: 100vh;
+  padding-top: 82px; /* чтобы не уехало под хедер */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start; /* чтобы заголовок был сверху */
+  align-items: center;
+}
+
+
+section#features {
+  min-height: 100vh;
+  padding-top: 82px; /* чтобы не уехало под хедер */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start; /* чтобы заголовок был сверху */
+  align-items: center;
+}
+
